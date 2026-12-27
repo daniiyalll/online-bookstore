@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import BookList from "../components/BookList";
 import SearchBar from "../components/SearchBar";
@@ -14,10 +13,7 @@ function Books() {
             try {
                 setLoading(true);
 
-                const response = await fetch(
-                    "http://localhost:5000/api/books"
-                );
-
+                const response = await fetch("http://localhost:5000/api/books");
                 const result = await response.json();
 
                 if (!response.ok) {
@@ -40,26 +36,30 @@ function Books() {
     );
 
     if (loading) {
-        return <h2>Loading books...</h2>;
+        return <p className="state-message">Loading books...</p>;
     }
 
     if (error) {
-        return <h2>Error: {error}</h2>;
+        return <p className="state-message error">Error: {error}</p>;
     }
 
     return (
         <div className="books-page">
-            <h1>Explore Our Books</h1>
+            <div className="page-head">
+                <p className="page-kicker">Catalogue</p>
+                <h1>Browse Books</h1>
+                <p className="page-sub">
+                    Every title currently on our shelves. Search by title, then
+                    open a book to see details and place an order.
+                </p>
+            </div>
 
-            <SearchBar
-                searchTerm={searchTerm}
-                setSearchTerm={setSearchTerm}
-            />
+            <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
 
             {filteredBooks.length > 0 ? (
                 <BookList books={filteredBooks} />
             ) : (
-                <p>No books found.</p>
+                <p className="empty-note">No books match your search.</p>
             )}
         </div>
     );

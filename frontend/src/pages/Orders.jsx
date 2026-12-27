@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -16,18 +15,13 @@ function Orders() {
             try {
                 const response = await fetch(
                     "http://localhost:5000/api/orders/my-orders",
-                    {
-                        method: "GET",
-                        credentials: "include"
-                    }
+                    { method: "GET", credentials: "include" }
                 );
 
                 const result = await response.json();
 
                 if (!response.ok) {
-                    throw new Error(
-                        result.message || "Unable to fetch orders"
-                    );
+                    throw new Error(result.message || "Unable to fetch orders");
                 }
 
                 setOrders(result.data || []);
@@ -41,42 +35,55 @@ function Orders() {
         fetchOrders();
     }, []);
 
-    if (loading) return <h2>Loading your orders...</h2>;
-
-    if (error) return <h2>Error: {error}</h2>;
+    if (loading) return <p className="state-message">Loading your orders...</p>;
+    if (error) return <p className="state-message error">Error: {error}</p>;
 
     return (
         <div className="orders-page">
-            <h1>My Orders</h1>
+            <div className="page-head">
+                <p className="page-kicker">Your Account</p>
+                <h1>My Orders</h1>
+                <p className="page-sub">
+                    Everything you have ordered from The Reading Room, newest
+                    first.
+                </p>
+            </div>
 
             {successMessage && (
-                <p style={{ color: "green" }}>
-                    {successMessage}
-                </p>
+                <p className="success-banner">✓ {successMessage}</p>
             )}
 
             {orders.length === 0 ? (
-                <p>You have not placed any orders yet.</p>
+                <p className="empty-note">You have not placed any orders yet.</p>
             ) : (
                 orders.map((order) => (
-                    <div className="order-card" key={order.id}>
-                        <h3>Order #{order.id}</h3>
-
-                        <p>
-                            Date: {new Date(order.orderDate).toLocaleDateString()}
-                        </p>
-
-                        <p>Total: Rs. {order.totalAmount}</p>
-
-                        <p>Status: {order.status}</p>
-
-                        {order.items?.map((item) => (
-                            <p key={item.id}>
-                                {item.book?.title || "Book"} -
-                                Quantity: {item.quantity}
+                    <article className="order-card" key={order.id}>
+                        <div>
+                            <h3>Order #{order.id}</h3>
+                            <p className="order-date">
+                                {new Date(order.orderDate).toLocaleDateString("en-GB", {
+                                    day: "numeric",
+                                    month: "long",
+                                    year: "numeric",
+                                })}
                             </p>
-                        ))}
-                    </div>
+                        </div>
+
+                        <div>
+                            <div className="order-total-amount">
+                                Rs. {Number(order.totalAmount).toLocaleString("en-PK")}
+                            </div>
+                            <span className="order-status">{order.status}</span>
+                        </div>
+
+                        <div className="order-items">
+                            {order.items?.map((item) => (
+                                <p key={item.id}>
+                                    {item.book?.title || "Book"} — Quantity: {item.quantity}
+                                </p>
+                            ))}
+                        </div>
+                    </article>
                 ))
             )}
         </div>

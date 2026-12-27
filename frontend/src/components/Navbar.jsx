@@ -1,17 +1,43 @@
+import { NavLink } from "react-router-dom";
 
-import { Link } from "react-router-dom";
-
+// Sidebar navigation for The Reading Room.
 function Navbar() {
     return (
-        <nav>
-            <h2>📚 BookNest</h2>
+        <aside className="sidebar">
+            <div className="sidebar-brand">
+                <div className="brand-monogram">RR</div>
+                <div>
+                    <h2>The Reading Room</h2>
+                    <p>Online Bookstore</p>
+                </div>
+            </div>
 
-            <ul>
-                <li><Link to="/">Home</Link></li>
-                <li><Link to="/books">Books</Link></li>
-                <li><Link to="/orders">My Orders</Link></li>
-            </ul>
-        </nav>
+            <div className="sidebar-rule" />
+
+            <nav>
+                <ul>
+                    <li>
+                        <NavLink to="/" end>
+                            <span className="nav-index">01</span> Home
+                        </NavLink>
+                    </li>
+                    <li>
+                        <NavLink to="/books">
+                            <span className="nav-index">02</span> Browse Books
+                        </NavLink>
+                    </li>
+                    <li>
+                        <NavLink to="/orders">
+                            <span className="nav-index">03</span> My Orders
+                        </NavLink>
+                    </li>
+                </ul>
+            </nav>
+
+            <p className="sidebar-note">
+                “A room without books is like a body without a soul.”
+            </p>
+        </aside>
     );
 }
 
