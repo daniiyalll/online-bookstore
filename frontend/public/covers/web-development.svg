@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Web Development cover">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a72"/><stop offset="1" stop-color="#123332"/></linearGradient></defs>
+<rect width="600" height="800" fill="url(#g)"/>
+<rect x="26" y="26" width="548" height="748" fill="none" stroke="#ffb454" stroke-width="3" opacity="0.75"/>
+<rect x="0" y="0" width="34" height="800" fill="#000000" opacity="0.28"/>
+<text x="300" y="92" font-family="Georgia, serif" font-size="25" letter-spacing="7" fill="#ffb454" text-anchor="middle">WEB</text>
+<line x1="210" y1="118" x2="390" y2="118" stroke="#ffb454" stroke-width="3"/>
+<rect x="150" y="205" width="300" height="220" rx="18" fill="none" stroke="#ffb454" stroke-width="8"/><line x1="150" y1="258" x2="450" y2="258" stroke="#ffb454" stroke-width="8"/><circle cx="188" cy="232" r="9" fill="#ffb454"/><circle cx="222" cy="232" r="9" fill="#ffffff" opacity="0.8"/><text x="300" y="370" font-family="monospace" font-size="72" fill="#ffffff" text-anchor="middle">&lt;html&gt;</text>
+<text x="300" y="545" font-family="Georgia, serif" font-size="54" font-weight="bold" fill="#ffffff" text-anchor="middle"><tspan x="300" dy="0">Web</tspan><tspan x="300" dy="62">Development</tspan></text>
+<line x1="240" y1="680" x2="360" y2="680" stroke="#ffb454" stroke-width="3"/>
+<text x="300" y="722" font-family="Georgia, serif" font-size="29" fill="#ffffff" text-anchor="middle" opacity="0.92">Jon Duckett</text>
+<text x="300" y="758" font-family="Georgia, serif" font-size="17" letter-spacing="4" fill="#ffb454" text-anchor="middle">THE READING ROOM</text>
+</svg>

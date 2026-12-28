@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import OrderForm from "../components/OrderForm";
-
-const SPINE_COLOURS = ["#17463a", "#8a4b38", "#31556e", "#6d5a2e", "#4c3a5e", "#7a3b4f"];
+import BookCover from "../components/BookCover";
 
 function BookDetails() {
     const { id } = useParams();
@@ -75,7 +74,6 @@ function BookDetails() {
     if (error) return <p className="state-message error">Error: {error}</p>;
     if (!book) return <p className="state-message">Book not found</p>;
 
-    const spine = SPINE_COLOURS[(book.id - 1) % SPINE_COLOURS.length];
 
     return (
         <div className="book-details">
@@ -84,12 +82,8 @@ function BookDetails() {
             </button>
 
             <div className="details-grid">
-                <div className="details-cover" style={{ background: spine }}>
-                    <span className="cover-initial">{book.title.charAt(0)}</span>
-                    <div>
-                        <h2>{book.title}</h2>
-                        <p>{book.author}</p>
-                    </div>
+                <div className="details-cover-wrap">
+                    <BookCover book={book} className="details-cover-img" />
                 </div>
 
                 <div className="details-meta">

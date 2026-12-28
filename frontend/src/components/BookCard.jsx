@@ -1,34 +1,48 @@
 import { useNavigate } from "react-router-dom";
+import BookCover from "./BookCover";
 
-const SPINE_COLOURS = ["#17463a", "#8a4b38", "#31556e", "#6d5a2e", "#4c3a5e", "#7a3b4f"];
-
-function BookCard({ book }) {
+function BookCard({ book, isAdmin = false, onDelete }) {
     const navigate = useNavigate();
-    const spine = SPINE_COLOURS[(book.id - 1) % SPINE_COLOURS.length];
+    const inStock = book.stock > 0;
 
     return (
         <article className="book-card">
-            <div className="book-spine" style={{ background: spine }}>
-                {book.title.charAt(0)}
-            </div>
+            <button
+                type="button"
+                className="book-cover-wrap"
+                onClick={() => navigate(`/books/${book.id}`)}
+                aria-label={`View ${book.title}`}
+            >
+                <BookCover book={book} />
+            </button>
 
             <div className="book-card-content">
                 <span className="book-category">{book.category}</span>
                 <h3>{book.title}</h3>
                 <p className="book-author">by {book.author}</p>
-                <p className="book-stock">
-                    {book.stock > 0 ? `${book.stock} copies in stock` : "Out of stock"}
+                <p className={`book-stock ${inStock ? "in-stock" : "out-stock"}`}>
+                    {inStock ? `${book.stock} copies in stock` : "Out of stock"}
                 </p>
             </div>
 
             <div className="book-card-side">
-                <span className="book-price">Rs. {Number(book.price).toLocaleString("en-PK")}</span>
+                <span className="book-price">
+                    Rs. {Number(book.price).toLocaleString("en-PK")}
+                </span>
                 <button
                     className="book-order-button"
                     onClick={() => navigate(`/books/${book.id}`)}
                 >
                     View Details
                 </button>
+                {isAdmin && onDelete && (
+                    <button
+                        className="book-delete-button"
+                        onClick={() => onDelete(book)}
+                    >
+                        Delete
+                    </button>
+                )}
             </div>
         </article>
     );

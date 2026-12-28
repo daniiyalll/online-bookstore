@@ -12,6 +12,8 @@ const isAdmin = require('./middleware/adminMiddleware');
 const requestLogger = require('./middleware/requestLogger');
 const bookRoutes = require('./routes/bookRoutes');
 const orderRoutes = require('./routes/orderRoutes');
+const { getAllBooks, getBookById } = require('./controllers/bookController');
+const { placeOrder } = require('./controllers/orderController');
 
 const app = express();
 const PORT = 5000;
@@ -47,6 +49,12 @@ app.use(requestLogger);
 app.use('/api/auth', authRoutes);
 app.use('/api/books', bookRoutes);
 app.use('/api/orders', orderRoutes);
+
+// Q1: Direct routes (same controllers as the /api routes)
+app.get('/books', getAllBooks);
+app.get('/books/:id', getBookById);
+app.get('/search', getAllBooks);
+app.post('/orders', isAuthenticated, placeOrder);
 
 // Q1: Welcome Route
 app.get('/', (req, res) => {

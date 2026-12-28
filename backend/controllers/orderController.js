@@ -8,7 +8,19 @@ const placeOrder = async (req, res) => {
 
     try {
         const customerId = req.session.user.id;
-        const { bookId, quantity } = req.body;
+        const { customerId: bodyCustomerId, bookId, quantity } = req.body;
+
+        if (
+            bodyCustomerId !== undefined &&
+            Number(bodyCustomerId) !== Number(customerId)
+        ) {
+            await transaction.rollback();
+
+            return res.status(400).json({
+                success: false,
+                message: 'customerId does not match the logged-in customer'
+            });
+        }
 
         if (
             !Number.isInteger(Number(bookId)) ||

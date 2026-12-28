@@ -10,6 +10,9 @@ const {
     deleteBook
 } = require('../controllers/bookController');
 
+const isAuthenticated = require('../middleware/authMiddleware');
+const isAdmin = require('../middleware/adminMiddleware');
+
 // GET all books
 router.get('/', getAllBooks);
 
@@ -17,12 +20,12 @@ router.get('/', getAllBooks);
 router.get('/:id', getBookById);
 
 // POST new book
-router.post('/', addBook);
+router.post('/', isAuthenticated, isAdmin, addBook);
 
 // PUT update book
-router.put('/:id', updateBook);
+router.put('/:id', isAuthenticated, isAdmin, updateBook);
 
 // DELETE book
-router.delete('/:id', deleteBook);
+router.delete('/:id', isAuthenticated, isAdmin, deleteBook);
 
 module.exports = router;

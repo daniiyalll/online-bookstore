@@ -25,7 +25,7 @@ function App() {
                 <main className="page-body">
                     <Routes>
                         <Route path="/" element={<Home />} />
-                        <Route path="/books" element={<Books />} />
+                        <Route path="/books" element={<Books user={user} />} />
                         <Route path="/books/:id" element={<BookDetails />} />
                         <Route path="/orders" element={<Orders />} />
                         <Route path="*" element={<Navigate to="/" />} />
