@@ -100,4 +100,46 @@ const logout = (req, res) => {
     });
 };
 
-module.exports = { login, logout };
+// REGISTER CONTROLLER (customer self-signup)
+const register = async (req, res) => {
+    try {
+        const name = (req.body.name || '').trim();
+        const email = (req.body.email || '').trim().toLowerCase();
+        const password = req.body.password || '';
+
+        if (!name || !email || !password) {
+            return res.status(400).json({ success: false, message: 'Name, email and password are required' });
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            return res.status(400).json({ success: false, message: 'Please enter a valid email address' });
+        }
+        if (password.length < 6) {
+            return res.status(400).json({ success: false, message: 'Password must be at least 6 characters' });
+        }
+
+        const existing = await Customer.findOne({ where: { email } });
+        if (existing) {
+            return res.status(409).json({ success: false, message: 'An account with this email already exists. Please sign in.' });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+        // Role is always forced to customer; never taken from the request body
+        const customer = await Customer.create({ name, email, password: hashedPassword, role: 'customer' });
+
+        req.session.regenerate((err) => {
+            if (err) return res.status(500).json({ success: false, message: 'Could not create session' });
+            req.session.user = { id: customer.id, name: customer.name, email: customer.email, role: customer.role };
+            req.session.save((saveError) => {
+                if (saveError) return res.status(500).json({ success: false, message: 'Could not save session' });
+                res.status(201).json({ success: true, message: 'Account created successfully', user: req.session.user });
+            });
+        });
+    } catch (error) {
+        if (error.name === 'SequelizeUniqueConstraintError') {
+            return res.status(409).json({ success: false, message: 'An account with this email already exists. Please sign in.' });
+        }
+        res.status(500).json({ success: false, message: 'Registration failed', error: error.message });
+    }
+};
+
+module.exports = { login, logout, register };

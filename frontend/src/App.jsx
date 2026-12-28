@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "./pages/Login";
+import Register from "./pages/Register";
 import Home from "./pages/Home";
 import Books from "./pages/Books";
 import BookDetails from "./pages/BookDetails";
@@ -13,7 +14,12 @@ function App() {
     const [user, setUser] = useState(null);
 
     if (!user) {
-        return <Login onLogin={setUser} />;
+        return (
+            <Routes>
+                <Route path="/register" element={<Register onRegister={setUser} />} />
+                <Route path="*" element={<Login onLogin={setUser} />} />
+            </Routes>
+        );
     }
 
     return (

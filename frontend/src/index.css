@@ -394,6 +394,8 @@ input, select { font-family: inherit; }
 .login-form button:disabled { opacity: .65; cursor: wait; }
 .login-error { margin-top: 0; }
 .login-footer { color: var(--muted); margin-top: 26px; font-size: 15px; }
+.auth-link { color: #fff; font-weight: 700; text-decoration: none; }
+.auth-link:hover { text-decoration: underline; }
 .login-categories { color: #737373; font-size: 13px; margin-top: 12px; line-height: 1.6; }
 
 /* ---------- Footer ---------- */

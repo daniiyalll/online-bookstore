@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
 const BACKDROP_COVERS = [
     "/covers/peer-e-kamil.svg",
@@ -96,8 +97,10 @@ function Login({ onLogin }) {
                 </form>
 
                 <p className="login-footer">
-                    New to BookFlix? Ask the store admin to create your
-                    account.
+                    New to BookFlix?{" "}
+                    <Link to="/register" className="auth-link">
+                        Sign up now
+                    </Link>
                 </p>
                 <p className="login-categories">
                     Urdu Novels · Fiction &amp; Fantasy · Mystery &amp;
