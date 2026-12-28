@@ -1,13 +1,17 @@
 import { useCallback, useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import BookList from "../components/BookList";
 import SearchBar from "../components/SearchBar";
 import AddBookForm from "../components/AddBookForm";
+import { CATEGORY_ROWS } from "../data/bookMeta";
 
 function Books({ user }) {
+    const [searchParams] = useSearchParams();
     const [books, setBooks] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-    const [searchTerm, setSearchTerm] = useState("");
+    const [searchTerm, setSearchTerm] = useState(searchParams.get("q") || "");
+    const [category, setCategory] = useState("All");
     const [notice, setNotice] = useState("");
 
     const isAdmin = user?.role === "admin";
@@ -16,14 +20,13 @@ function Books({ user }) {
         try {
             if (showLoading) setLoading(true);
             setError("");
-
-            const response = await fetch("http://localhost:5000/api/books");
+            const response = await fetch(
+                "http://localhost:5000/api/books?limit=100"
+            );
             const result = await response.json();
-
             if (!response.ok) {
                 throw new Error(result.message || "Failed to fetch books");
             }
-
             setBooks(result.data || []);
         } catch (err) {
             setError(err.message);
@@ -36,28 +39,19 @@ function Books({ user }) {
         fetchBooks();
     }, [fetchBooks]);
 
-    const handleBookAdded = () => {
-        // Silent refresh so the Add Book success message stays visible.
-        fetchBooks(false);
-    };
+    const handleBookAdded = () => fetchBooks(false);
 
     const handleDelete = async (book) => {
-        const confirmed = window.confirm(
-            `Delete "${book.title}" from the catalogue?`
-        );
-        if (!confirmed) return;
-
+        if (!window.confirm(`Delete "${book.title}" from BookFlix?`)) return;
         try {
             const response = await fetch(
                 `http://localhost:5000/api/books/${book.id}`,
                 { method: "DELETE", credentials: "include" }
             );
             const result = await response.json();
-
             if (!response.ok) {
                 throw new Error(result.message || "Delete failed");
             }
-
             setNotice(`"${book.title}" deleted.`);
             fetchBooks(false);
         } catch (err) {
@@ -65,35 +59,55 @@ function Books({ user }) {
         }
     };
 
-    const filteredBooks = books.filter((book) =>
-        book.title.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    const categories = [
+        "All",
+        ...CATEGORY_ROWS.filter((c) => books.some((b) => b.category === c)),
+        ...[...new Set(books.map((b) => b.category))].filter(
+            (c) => !CATEGORY_ROWS.includes(c)
+        ),
+    ];
 
-    if (loading) {
-        return <p className="state-message">Loading books...</p>;
-    }
+    const filteredBooks = books.filter((book) => {
+        const q = searchTerm.toLowerCase();
+        const matchesSearch =
+            book.title.toLowerCase().includes(q) ||
+            book.author.toLowerCase().includes(q);
+        const matchesCategory =
+            category === "All" || book.category === category;
+        return matchesSearch && matchesCategory;
+    });
 
-    if (error) {
-        return <p className="state-message error">Error: {error}</p>;
-    }
+    if (loading) return <p className="state-message">Loading books...</p>;
+    if (error) return <p className="state-message error">Error: {error}</p>;
 
     return (
         <div className="books-page">
             <div className="page-head">
-                <p className="page-kicker">Catalogue</p>
                 <h1>Browse Books</h1>
                 <p className="page-sub">
-                    Every title currently on our shelves, with covers, prices
-                    and live stock. Search by title, then open a book to see
-                    details and place an order.
+                    {books.length} novels streaming on BookFlix — Urdu
+                    bestsellers, fantasy, mystery and classics.
                 </p>
             </div>
 
             {isAdmin && <AddBookForm onBookAdded={handleBookAdded} />}
-
             {notice && <p className="books-notice">{notice}</p>}
 
-            <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+            <div className="browse-controls">
+                <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+                <div className="category-chips">
+                    {categories.map((c) => (
+                        <button
+                            key={c}
+                            type="button"
+                            className={`chip ${category === c ? "active" : ""}`}
+                            onClick={() => setCategory(c)}
+                        >
+                            {c}
+                        </button>
+                    ))}
+                </div>
+            </div>
 
             {filteredBooks.length > 0 ? (
                 <BookList

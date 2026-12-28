@@ -1,14 +1,14 @@
 function SearchBar({ searchTerm, setSearchTerm }) {
     return (
         <div className="search-bar">
-            <label htmlFor="book-search">Search the catalogue</label>
             <span className="search-icon">⌕</span>
             <input
                 id="book-search"
                 type="text"
-                placeholder="Search books by title..."
+                placeholder="Search novels by title or author..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
+                aria-label="Search books"
             />
         </div>
     );

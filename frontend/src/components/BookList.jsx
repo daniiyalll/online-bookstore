@@ -1,15 +1,9 @@
 import BookCard from "./BookCard";
 
+// Poster grid used on the Browse page (map over books, props down).
 function BookList({ books, isAdmin = false, onDelete }) {
     return (
-        <section className="book-list">
-            <div className="book-list-head">
-                <h2>On the shelves</h2>
-                <span>
-                    {books.length} {books.length === 1 ? "title" : "titles"}
-                </span>
-            </div>
-
+        <section className="poster-grid">
             {books.map((book) => (
                 <BookCard
                     key={book.id}

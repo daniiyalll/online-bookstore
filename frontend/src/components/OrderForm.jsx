@@ -15,9 +15,9 @@ function OrderForm({ book, onSubmit }) {
     return (
         <section className="checkout-section">
             <div className="checkout-heading">
-                <span>Place an order</span>
+                <span>BookFlix Checkout</span>
                 <h2>Order this book</h2>
-                <p>Confirm your details and we will reserve your copy.</p>
+                <p>Confirm your details and your copy will be on its way.</p>
             </div>
 
             <form className="order-form-card" onSubmit={handleSubmit}>

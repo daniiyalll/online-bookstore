@@ -1,84 +1,127 @@
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import BookRow from "../components/BookRow";
+import BookCover from "../components/BookCover";
+import { metaFor, CATEGORY_ROWS } from "../data/bookMeta";
 
-const FEATURED_COVERS = [
-    { src: "/covers/python-programming.svg", title: "Python Programming" },
-    { src: "/covers/artificial-intelligence.svg", title: "Artificial Intelligence" },
-    { src: "/covers/database-systems.svg", title: "Database Systems" },
-    { src: "/covers/web-development.svg", title: "Web Development" },
-    { src: "/covers/java-fundamentals.svg", title: "Java Fundamentals" },
+const TRENDING_TITLES = [
+    "Peer-e-Kamil",
+    "Harry Potter and the Philosopher's Stone",
+    "Jannat Ke Pattay",
+    "And Then There Were None",
+    "Namal",
+    "The Hobbit",
+    "Gone Girl",
+    "The Alchemist",
+    "Mushaf",
+    "Dune",
 ];
 
 function Home() {
     const navigate = useNavigate();
+    const [books, setBooks] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        const fetchBooks = async () => {
+            try {
+                const response = await fetch(
+                    "http://localhost:5000/api/books?limit=100"
+                );
+                const result = await response.json();
+                if (!response.ok) {
+                    throw new Error(result.message || "Failed to fetch books");
+                }
+                setBooks(result.data || []);
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchBooks();
+    }, []);
+
+    if (loading) return <p className="state-message">Loading BookFlix...</p>;
+    if (error) return <p className="state-message error">Error: {error}</p>;
+
+    const byTitle = (title) =>
+        books.find((b) => b.title.toLowerCase() === title.toLowerCase());
+    const trending = TRENDING_TITLES.map(byTitle).filter(Boolean);
+    const featured =
+        byTitle("Peer-e-Kamil") || trending[0] || books[0];
+    const featuredMeta = featured ? metaFor(featured) : null;
+    const extraCategories = [
+        ...new Set(books.map((b) => b.category)),
+    ].filter((c) => !CATEGORY_ROWS.includes(c));
 
     return (
         <div className="home-page">
-            <section className="home-hero premium-hero">
-                <div className="hero-copy">
-                    <p className="page-kicker">The Reading Room</p>
-                    <h1>Find the book your next semester needs.</h1>
-                    <p>
-                        Programming, databases, artificial intelligence and web
-                        development — a focused, premium catalogue for computer
-                        science students, with covers, stock and prices kept
-                        up to date.
-                    </p>
-                    <div className="hero-actions">
-                        <button
-                            className="btn-primary"
-                            onClick={() => navigate("/books")}
-                        >
-                            Browse the Shelves
-                        </button>
-                        <button
-                            className="btn-ghost"
-                            onClick={() => navigate("/orders")}
-                        >
-                            My Orders
-                        </button>
+            {featured && (
+                <section className="hero-banner">
+                    <div className="hero-backdrop" aria-hidden="true">
+                        <BookCover book={featured} />
                     </div>
-                    <div className="hero-stats">
-                        <div>
-                            <strong>5+</strong>
-                            <span>Curated titles</span>
-                        </div>
-                        <div>
-                            <strong>4</strong>
-                            <span>Subject shelves</span>
-                        </div>
-                        <div>
-                            <strong>Live</strong>
-                            <span>Stock &amp; prices</span>
+                    <div className="hero-fade" />
+                    <div className="hero-content">
+                        <p className="hero-eyebrow">
+                            <span className="hero-b">B</span> BOOKFLIX TRENDING
+                            #1 IN PAKISTAN TODAY
+                        </p>
+                        <h1 className="hero-title">{featured.title}</h1>
+                        <p className="hero-meta">
+                            {featuredMeta?.match && (
+                                <span className="match-score">
+                                    {featuredMeta.match}% Match
+                                </span>
+                            )}
+                            <span>{featured.category}</span>
+                            <span>by {featured.author}</span>
+                            <span className="hero-price">
+                                Rs. {Number(featured.price).toLocaleString("en-PK")}
+                            </span>
+                        </p>
+                        <p className="hero-desc">
+                            {featuredMeta?.description ||
+                                "One of the most loved novels on BookFlix right now."}
+                        </p>
+                        <div className="hero-actions">
+                            <button
+                                className="btn-play"
+                                onClick={() => navigate(`/books/${featured.id}`)}
+                            >
+                                ▶ Order Now
+                            </button>
+                            <button
+                                className="btn-info"
+                                onClick={() => navigate("/books")}
+                            >
+                                ⓘ Browse All Books
+                            </button>
                         </div>
                     </div>
-                </div>
+                </section>
+            )}
 
-                <div className="hero-covers" aria-hidden="true">
-                    {FEATURED_COVERS.map((cover, index) => (
-                        <img
-                            key={cover.src}
-                            src={cover.src}
-                            alt=""
-                            className={`hero-cover hero-cover-${index + 1}`}
-                        />
-                    ))}
-                </div>
-            </section>
-
-            <section className="home-shelves">
-                <article className="shelf-card">
-                    <h3>Programming</h3>
-                    <p>Language fundamentals and problem-solving, from Python to Java.</p>
-                </article>
-                <article className="shelf-card">
-                    <h3>Databases &amp; AI</h3>
-                    <p>Database systems and artificial intelligence, explained properly.</p>
-                </article>
-                <article className="shelf-card">
-                    <h3>Web Development</h3>
-                    <p>Build for the browser with modern tools and clean practice.</p>
-                </article>
-            </section>
+            <div className="rows-stack">
+                <BookRow title="🔥 Trending Now" books={trending} ranked />
+                {CATEGORY_ROWS.map((category) => (
+                    <BookRow
+                        key={category}
+                        title={category}
+                        books={books.filter((b) => b.category === category)}
+                    />
+                ))}
+                {extraCategories.map((category) => (
+                    <BookRow
+                        key={category}
+                        title={category}
+                        books={books.filter((b) => b.category === category)}
+                    />
+                ))}
+                <BookRow title="All Books" books={books} />
+            </div>
         </div>
     );
 }

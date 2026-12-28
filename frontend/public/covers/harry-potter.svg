@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a2a7a"/><stop offset="1" stop-color="#1c0f33"/></linearGradient></defs>
+<rect width="400" height="600" fill="url(#g)"/>
+<rect x="18" y="18" width="364" height="564" fill="none" stroke="#f2c14e" stroke-width="2" opacity=".55"/>
+<path d="M225 180 L145 360 H205 L175 480 L285 300 H220 Z" fill="#f2c14e" opacity=".92"/>
+<text x="200" y="70.4" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="bold" fill="#ffffff"><tspan x="200" dy="0">Harry Potter</tspan><tspan x="200" dy="47.199999999999996">and the Philosopher&#x27;s</tspan><tspan x="200" dy="47.199999999999996">Stone</tspan></text>
+<line x1="150" y1="512" x2="250" y2="512" stroke="#f2c14e" stroke-width="3"/>
+<text x="200" y="548" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" letter-spacing="3" fill="#f2c14e">J.K. ROWLING</text>
+</svg>

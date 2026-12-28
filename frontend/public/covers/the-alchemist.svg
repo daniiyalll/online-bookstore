@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a1d"/><stop offset="1" stop-color="#33230a"/></linearGradient></defs>
+<rect width="400" height="600" fill="url(#g)"/>
+<rect x="18" y="18" width="364" height="564" fill="none" stroke="#f7e08a" stroke-width="2" opacity=".55"/>
+<circle cx="200" cy="340" r="72" fill="#f7e08a" opacity=".92"/><line x1="200" y1="215" x2="200" y2="180" stroke="#f7e08a" stroke-width="6" transform="rotate(0 200 340)"/><line x1="200" y1="215" x2="200" y2="180" stroke="#f7e08a" stroke-width="6" transform="rotate(45 200 340)"/><line x1="200" y1="215" x2="200" y2="180" stroke="#f7e08a" stroke-width="6" transform="rotate(90 200 340)"/><line x1="200" y1="215" x2="200" y2="180" stroke="#f7e08a" stroke-width="6" transform="rotate(135 200 340)"/><line x1="200" y1="215" x2="200" y2="180" stroke="#f7e08a" stroke-width="6" transform="rotate(180 200 340)"/><line x1="200" y1="215" x2="200" y2="180" stroke="#f7e08a" stroke-width="6" transform="rotate(225 200 340)"/><line x1="200" y1="215" x2="200" y2="180" stroke="#f7e08a" stroke-width="6" transform="rotate(270 200 340)"/><line x1="200" y1="215" x2="200" y2="180" stroke="#f7e08a" stroke-width="6" transform="rotate(315 200 340)"/>
+<text x="200" y="86.52000000000001" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="bold" fill="#ffffff"><tspan x="200" dy="0">The</tspan><tspan x="200" dy="63.72">Alchemist</tspan></text>
+<line x1="150" y1="512" x2="250" y2="512" stroke="#f7e08a" stroke-width="3"/>
+<text x="200" y="548" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" letter-spacing="3" fill="#f7e08a">PAULO COELHO</text>
+</svg>

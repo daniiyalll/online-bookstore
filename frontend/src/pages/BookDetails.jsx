@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import OrderForm from "../components/OrderForm";
 import BookCover from "../components/BookCover";
+import { metaFor } from "../data/bookMeta";
 
 function BookDetails() {
     const { id } = useParams();
@@ -18,16 +19,13 @@ function BookDetails() {
             try {
                 setLoading(true);
                 setError("");
-
                 const response = await fetch(
                     `http://localhost:5000/api/books/${id}`
                 );
                 const result = await response.json();
-
                 if (!response.ok) {
                     throw new Error(result.message || "Book not found");
                 }
-
                 setBook(result.data);
             } catch (err) {
                 setError(err.message);
@@ -35,7 +33,6 @@ function BookDetails() {
                 setLoading(false);
             }
         };
-
         fetchBook();
     }, [id]);
 
@@ -43,7 +40,6 @@ function BookDetails() {
         try {
             setOrderLoading(true);
             setOrderMessage("");
-
             const response = await fetch("http://localhost:5000/api/orders", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -53,13 +49,10 @@ function BookDetails() {
                     quantity: Number(orderData.quantity),
                 }),
             });
-
             const result = await response.json();
-
             if (!response.ok) {
                 throw new Error(result.message || "Order failed");
             }
-
             navigate("/orders", {
                 state: { successMessage: result.message },
             });
@@ -74,45 +67,50 @@ function BookDetails() {
     if (error) return <p className="state-message error">Error: {error}</p>;
     if (!book) return <p className="state-message">Book not found</p>;
 
+    const meta = metaFor(book);
 
     return (
         <div className="book-details">
-            <button className="back-link" onClick={() => navigate("/books")}>
-                ← Back to Books
-            </button>
-
-            <div className="details-grid">
-                <div className="details-cover-wrap">
-                    <BookCover book={book} className="details-cover-img" />
+            <section className="details-hero">
+                <div className="hero-backdrop" aria-hidden="true">
+                    <BookCover book={book} />
                 </div>
-
-                <div className="details-meta">
-                    <span className="book-category">{book.category}</span>
-                    <h1>{book.title}</h1>
-                    <p className="details-author">by {book.author}</p>
-
-                    <div className="details-facts">
-                        <div>
-                            <span>Price</span>
-                            <strong>Rs. {Number(book.price).toLocaleString("en-PK")}</strong>
-                        </div>
-                        <div>
-                            <span>Category</span>
-                            <strong>{book.category}</strong>
-                        </div>
-                        <div>
-                            <span>In Stock</span>
-                            <strong>{book.stock} copies</strong>
-                        </div>
-                    </div>
-
-                    <OrderForm book={book} onSubmit={handleOrder} />
-
-                    {orderLoading && (
-                        <p className="checkout-note">Placing your order...</p>
-                    )}
-                    {orderMessage && <p className="order-error">{orderMessage}</p>}
+                <div className="hero-fade" />
+                <div className="details-hero-content">
+                    <button className="back-link" onClick={() => navigate("/books")}>
+                        ← Back to Books
+                    </button>
+                    <p className="hero-eyebrow">
+                        <span className="hero-b">B</span> BOOKFLIX ORIGINAL NOVEL
+                    </p>
+                    <h1 className="hero-title">{book.title}</h1>
+                    <p className="hero-meta">
+                        {meta?.match && (
+                            <span className="match-score">{meta.match}% Match</span>
+                        )}
+                        <span>{book.category}</span>
+                        <span>by {book.author}</span>
+                        <span className="hero-price">
+                            Rs. {Number(book.price).toLocaleString("en-PK")}
+                        </span>
+                        <span>{book.stock} copies in stock</span>
+                    </p>
+                    <p className="hero-desc">
+                        {meta?.description ||
+                            "A BookFlix pick, ready to order and delivered to your door."}
+                    </p>
                 </div>
+                <div className="details-poster">
+                    <BookCover book={book} />
+                </div>
+            </section>
+
+            <div className="details-order">
+                <OrderForm book={book} onSubmit={handleOrder} />
+                {orderLoading && (
+                    <p className="checkout-note">Placing your order...</p>
+                )}
+                {orderMessage && <p className="order-error">{orderMessage}</p>}
             </div>
         </div>
     );

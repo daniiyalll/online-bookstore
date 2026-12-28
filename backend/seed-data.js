@@ -2,6 +2,7 @@
 const sequelize = require('./config/database');
 const { Customer, Book } = require('./models');
 const bcrypt = require('bcryptjs');
+const novels = require('./novels');
 
 async function seedData() {
     try {
@@ -20,44 +21,8 @@ async function seedData() {
             }
         });
 
-        // Insert 5 books without duplicating them
-        const books = [
-            {
-                title: 'Python Programming',
-                author: 'John Smith',
-                category: 'Programming',
-                price: 1200,
-                stock: 10
-            },
-            {
-                title: 'Java Fundamentals',
-                author: 'James Gosling',
-                category: 'Programming',
-                price: 1500,
-                stock: 8
-            },
-            {
-                title: 'Database Systems',
-                author: 'Thomas Connolly',
-                category: 'Database',
-                price: 1800,
-                stock: 12
-            },
-            {
-                title: 'Artificial Intelligence',
-                author: 'Stuart Russell',
-                category: 'AI',
-                price: 2500,
-                stock: 6
-            },
-            {
-                title: 'Web Development',
-                author: 'Jon Duckett',
-                category: 'Web',
-                price: 2000,
-                stock: 9
-            }
-        ];
+        // Insert the novel catalogue without duplicating titles
+        const books = novels;
 
         for (const book of books) {
             await Book.findOrCreate({

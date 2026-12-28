@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e3550"/><stop offset="1" stop-color="#2e1420"/></linearGradient></defs>
+<rect width="400" height="600" fill="url(#g)"/>
+<rect x="18" y="18" width="364" height="564" fill="none" stroke="#f0c8d8" stroke-width="2" opacity=".55"/>
+<path d="M200 470 C120 390 120 280 200 190 C280 280 280 390 200 470Z" fill="none" stroke="#f0c8d8" stroke-width="5" opacity=".85"/><path d="M200 470 V210" stroke="#f0c8d8" stroke-width="3" opacity=".7"/>
+<text x="200" y="86.52000000000001" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="bold" fill="#ffffff"><tspan x="200" dy="0">Pride and</tspan><tspan x="200" dy="63.72">Prejudice</tspan></text>
+<line x1="150" y1="512" x2="250" y2="512" stroke="#f0c8d8" stroke-width="3"/>
+<text x="200" y="548" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" letter-spacing="3" fill="#f0c8d8">JANE AUSTEN</text>
+</svg>

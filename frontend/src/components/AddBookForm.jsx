@@ -6,7 +6,7 @@ function AddBookForm({ onBookAdded }) {
     const [form, setForm] = useState({
         title: "",
         author: "",
-        category: "Programming",
+        category: "Urdu Novels",
         price: "",
         stock: "",
     });
@@ -61,11 +61,11 @@ function AddBookForm({ onBookAdded }) {
                 throw new Error(result.message || "Could not add the book");
             }
 
-            setMessage(`"${result.data.title}" added to the shelves.`);
+            setMessage(`"${result.data.title}" added to BookFlix.`);
             setForm({
                 title: "",
                 author: "",
-                category: "Programming",
+                category: "Urdu Novels",
                 price: "",
                 stock: "",
             });
@@ -84,7 +84,7 @@ function AddBookForm({ onBookAdded }) {
         <section className="add-book-panel">
             <div className="add-book-head">
                 <div>
-                    <p className="page-kicker">Admin</p>
+                    <p className="page-kicker">Admin Panel</p>
                     <h2>Add a New Book</h2>
                     <p>Only administrators can add books to the catalogue.</p>
                 </div>
@@ -98,7 +98,7 @@ function AddBookForm({ onBookAdded }) {
                         name="title"
                         value={form.title}
                         onChange={handleChange}
-                        placeholder="e.g. Data Structures"
+                        placeholder="e.g. Raja Gidh"
                         required
                     />
                 </label>
@@ -109,7 +109,7 @@ function AddBookForm({ onBookAdded }) {
                         name="author"
                         value={form.author}
                         onChange={handleChange}
-                        placeholder="e.g. Mark Allen Weiss"
+                        placeholder="e.g. Bano Qudsia"
                         required
                     />
                 </label>
@@ -121,10 +121,10 @@ function AddBookForm({ onBookAdded }) {
                         value={form.category}
                         onChange={handleChange}
                     >
-                        <option>Programming</option>
-                        <option>Database</option>
-                        <option>AI</option>
-                        <option>Web</option>
+                        <option>Urdu Novels</option>
+                        <option>Fiction &amp; Fantasy</option>
+                        <option>Mystery &amp; Thriller</option>
+                        <option>Romance &amp; Classics</option>
                         <option>Other</option>
                     </select>
                 </label>
